@@ -300,12 +300,14 @@
                                 <tr><td>Koperasi</td><td class="currency">Rp</td><td class="amount">{{ number_format($detail->potongan_koperasi ?? 0, 0, ',', '.') }}</td><td class="icon-column"></td></tr>
                                 <tr><td>Arisan</td><td class="currency">Rp</td><td class="amount">{{ number_format($detail->potongan_arisan ?? 0, 0, ',', '.') }}</td><td class="icon-column"></td></tr>
                                 <tr><td>BKD</td><td class="currency">Rp</td><td class="amount">{{ number_format($detail->potongan_bkd ?? 0, 0, ',', '.') }}</td><td class="icon-column"></td></tr>
-                                <tr><td>LAZMaal</td><td class="currency" style="border-bottom: 1.2px solid #000000ff;">Rp</td><td class="amount" style="border-bottom: 1.2px solid #000000ff;">{{ number_format($detail->potongan_lazmaal ?? 0, 0, ',', '.') }}</td><td class="icon-column" style="border-bottom: 1.2px solid #000000ff;"><span class="plus-icon">+</span></td></tr>
+                                <tr><td>LAZMaal</td><td class="currency">Rp</td><td class="amount">{{ number_format($detail->potongan_lazmaal ?? 0, 0, ',', '.') }}</td><td class="icon-column"></td></tr>
+                                <tr><td>Potongan Lain-lain</td><td class="currency" style="border-bottom: 1.2px solid #000000ff;">Rp</td><td class="amount" style="border-bottom: 1.2px solid #000000ff;">{{ number_format($detail->potongan_lain_lain ?? 0, 0, ',', '.') }}</td><td class="icon-column" style="border-bottom: 1.2px solid #000000ff;"><span class="plus-icon">+</span></td></tr>
                                 <tr class="total-row"><td><strong>Total Potongan</strong></td><td class="currency"><strong>Rp</strong></td><td class="amount"><strong>{{ number_format(
                                     ($detail->potongan_koperasi ?? 0) +
                                     ($detail->potongan_arisan ?? 0) +
                                     ($detail->potongan_bkd ?? 0) +
-                                    ($detail->potongan_lazmaal ?? 0), 0, ',', '.') }}</strong></td><td class="icon-column"></td></tr>
+                                    ($detail->potongan_lazmaal ?? 0) +
+                                    ($detail->potongan_lain_lain ?? 0), 0, ',', '.') }}</strong></td><td class="icon-column"></td></tr>
                             </tbody>
                         </table>
                         <br>

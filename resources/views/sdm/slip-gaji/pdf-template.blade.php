@@ -316,6 +316,12 @@
                     <td class="amount">{{ number_format($detail->potongan_lainnya, 0, ',', '.') }}</td>
                 </tr>
                 @endif
+                @if(($detail->potongan_lain_lain ?? 0) > 0)
+                <tr>
+                    <td>Potongan Lain-lain</td>
+                    <td class="amount">{{ number_format($detail->potongan_lain_lain, 0, ',', '.') }}</td>
+                </tr>
+                @endif
             </tbody>
         </table>
         @endif

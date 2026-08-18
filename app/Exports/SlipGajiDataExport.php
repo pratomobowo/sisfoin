@@ -71,6 +71,7 @@ class SlipGajiDataExport implements FromCollection, WithMapping, WithColumnForma
             'potongan_bpjs_kesehatan',
             'potongan_bpjs_ketenagakerjaan',
             'potongan_bkd',
+            'potongan_lain_lain',
 
             // PAJAK
             'pajak',
@@ -116,6 +117,7 @@ class SlipGajiDataExport implements FromCollection, WithMapping, WithColumnForma
             $detail->potongan_bpjs_kesehatan,
             $detail->potongan_bpjs_ketenagakerjaan,
             $detail->potongan_bkd,
+            $detail->potongan_lain_lain,
 
             // PAJAK
             $detail->pajak,
@@ -131,7 +133,7 @@ class SlipGajiDataExport implements FromCollection, WithMapping, WithColumnForma
     public function styles(Worksheet $sheet)
     {
         // Style the first row (headings)
-        $sheet->getStyle('A1:AF1')->applyFromArray([
+        $sheet->getStyle('A1:AG1')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'color' => ['rgb' => 'FFFFFF'],
@@ -155,7 +157,7 @@ class SlipGajiDataExport implements FromCollection, WithMapping, WithColumnForma
 
         // Auto-size columns will be handled by WithColumnWidths mostly, but let's add borders to all data
         $rowCount = SlipGajiDetail::where('header_id', $this->headerId)->count() + 1;
-        $sheet->getStyle('A1:AF'.$rowCount)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
+        $sheet->getStyle('A1:AG'.$rowCount)->getBorders()->getAllBorders()->setBorderStyle(Border::BORDER_THIN);
 
         return [];
     }
@@ -172,13 +174,13 @@ class SlipGajiDataExport implements FromCollection, WithMapping, WithColumnForma
             'T' => 15, 'U' => 20,
 
             // POTONGAN
-            'V' => 20, 'W' => 20, 'X' => 15, 'Y' => 25, 'Z' => 30, 'AA' => 15,
+            'V' => 20, 'W' => 20, 'X' => 15, 'Y' => 25, 'Z' => 30, 'AA' => 15, 'AB' => 20,
 
             // PAJAK
-            'AB' => 10, 'AC' => 20, 'AD' => 25, 'AE' => 25,
+            'AC' => 10, 'AD' => 20, 'AE' => 25, 'AF' => 25,
 
             // TOTAL
-            'AF' => 20,
+            'AG' => 20,
         ];
     }
 
@@ -186,7 +188,7 @@ class SlipGajiDataExport implements FromCollection, WithMapping, WithColumnForma
     {
         return [
             'B' => NumberFormat::FORMAT_TEXT, // NIP column as text
-            'D:AF' => '#,##0.00', // Numeric values
+            'D:AG' => '#,##0.00', // Numeric values
         ];
     }
 }

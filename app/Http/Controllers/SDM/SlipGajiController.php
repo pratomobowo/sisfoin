@@ -413,6 +413,7 @@ class SlipGajiController extends Controller
             'potongan_bpjs_kesehatan' => 'nullable|numeric|min:0',
             'potongan_bpjs_ketenagakerjaan' => 'nullable|numeric|min:0',
             'potongan_bkd' => 'nullable|numeric|min:0',
+            'potongan_lain_lain' => 'nullable|numeric|min:0',
 
             // PAJAK
             'pajak' => 'nullable|numeric|min:0',
@@ -463,6 +464,7 @@ class SlipGajiController extends Controller
                 'potongan_bpjs_kesehatan' => $request->potongan_bpjs_kesehatan ?? 0,
                 'potongan_bpjs_ketenagakerjaan' => $request->potongan_bpjs_ketenagakerjaan ?? 0,
                 'potongan_bkd' => $request->potongan_bkd ?? 0,
+                'potongan_lain_lain' => $request->potongan_lain_lain ?? 0,
 
                 // PAJAK
                 'pajak' => $request->pajak ?? 0,

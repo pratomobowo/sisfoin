@@ -45,6 +45,7 @@ class SlipGajiDetail extends Model
         'potongan_bpjs_kesehatan',
         'potongan_bpjs_ketenagakerjaan',
         'potongan_bkd',
+        'potongan_lain_lain',
 
         // PAJAK
         'pph21_terhutang',
@@ -85,6 +86,7 @@ class SlipGajiDetail extends Model
         'potongan_bpjs_kesehatan' => 'decimal:2',
         'potongan_bpjs_ketenagakerjaan' => 'decimal:2',
         'potongan_bkd' => 'decimal:2',
+        'potongan_lain_lain' => 'decimal:2',
 
         // PAJAK
         'pph21_terhutang' => 'decimal:2',
@@ -222,6 +224,7 @@ class SlipGajiDetail extends Model
                ($this->potongan_bpjs_kesehatan ?? 0) +
                ($this->potongan_bpjs_ketenagakerjaan ?? 0) +
                ($this->potongan_bkd ?? 0) +
+               ($this->potongan_lain_lain ?? 0) +
                ($this->pajak ?? 0) +
                ($this->pph21_kurang_dipotong ?? 0);
     }
@@ -236,7 +239,8 @@ class SlipGajiDetail extends Model
                ($this->potongan_lazmaal ?? 0) +
                ($this->potongan_bpjs_kesehatan ?? 0) +
                ($this->potongan_bpjs_ketenagakerjaan ?? 0) +
-               ($this->potongan_bkd ?? 0);
+               ($this->potongan_bkd ?? 0) +
+               ($this->potongan_lain_lain ?? 0);
     }
 
     /**

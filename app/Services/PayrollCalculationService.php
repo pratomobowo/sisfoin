@@ -31,6 +31,7 @@ class PayrollCalculationService
         'potongan_bpjs_kesehatan',
         'potongan_bpjs_ketenagakerjaan',
         'potongan_bkd',
+        'potongan_lain_lain',
         'pajak',
         'pph21_kurang_dipotong',
     ];

@@ -441,6 +441,7 @@ class SlipGajiService
                     'potongan_bpjs_kesehatan' => $row['potongan_bpjs_kesehatan'] ?? 0,
                     'potongan_bpjs_ketenagakerjaan' => $row['potongan_bpjs_ketenagakerjaan'] ?? 0,
                     'potongan_bkd' => $row['potongan_bkd'] ?? 0,
+                    'potongan_lain_lain' => $row['potongan_lain_lain'] ?? 0,
                     'pajak' => $row['pajak'] ?? 0,
                     'pph21_terhutang' => $row['pph21_terhutang'] ?? 0,
                     'pph21_sudah_dipotong' => $row['pph21_sudah_dipotong'] ?? 0,
@@ -568,6 +569,7 @@ class SlipGajiService
             'potongan_bpjs_kesehatan',
             'potongan_bpjs_ketenagakerjaan',
             'potongan_bkd',
+            'potongan_lain_lain',
             'pajak',
             'pph21_terhutang',
             'pph21_sudah_dipotong',
@@ -1062,10 +1064,10 @@ class SlipGajiService
                 $query->orderBy('penerimaan_bersih', 'asc');
                 break;
             case 'potongan_desc':
-                $query->orderByRaw('(COALESCE(potongan_arisan, 0) + COALESCE(potongan_koperasi, 0) + COALESCE(potongan_lazmaal, 0) + COALESCE(potongan_bpjs_kesehatan, 0) + COALESCE(potongan_bpjs_ketenagakerjaan, 0) + COALESCE(potongan_bkd, 0) + COALESCE(pph21_terhutang, 0) + COALESCE(pph21_sudah_dipotong, 0) + COALESCE(pph21_kurang_dipotong, 0) + COALESCE(pajak, 0)) DESC');
+                $query->orderByRaw('(COALESCE(potongan_arisan, 0) + COALESCE(potongan_koperasi, 0) + COALESCE(potongan_lazmaal, 0) + COALESCE(potongan_bpjs_kesehatan, 0) + COALESCE(potongan_bpjs_ketenagakerjaan, 0) + COALESCE(potongan_bkd, 0) + COALESCE(potongan_lain_lain, 0) + COALESCE(pph21_terhutang, 0) + COALESCE(pph21_sudah_dipotong, 0) + COALESCE(pph21_kurang_dipotong, 0) + COALESCE(pajak, 0)) DESC');
                 break;
             case 'potongan_asc':
-                $query->orderByRaw('(COALESCE(potongan_arisan, 0) + COALESCE(potongan_koperasi, 0) + COALESCE(potongan_lazmaal, 0) + COALESCE(potongan_bpjs_kesehatan, 0) + COALESCE(potongan_bpjs_ketenagakerjaan, 0) + COALESCE(potongan_bkd, 0) + COALESCE(pph21_terhutang, 0) + COALESCE(pph21_sudah_dipotong, 0) + COALESCE(pph21_kurang_dipotong, 0) + COALESCE(pajak, 0)) ASC');
+                $query->orderByRaw('(COALESCE(potongan_arisan, 0) + COALESCE(potongan_koperasi, 0) + COALESCE(potongan_lazmaal, 0) + COALESCE(potongan_bpjs_kesehatan, 0) + COALESCE(potongan_bpjs_ketenagakerjaan, 0) + COALESCE(potongan_bkd, 0) + COALESCE(potongan_lain_lain, 0) + COALESCE(pph21_terhutang, 0) + COALESCE(pph21_sudah_dipotong, 0) + COALESCE(pph21_kurang_dipotong, 0) + COALESCE(pajak, 0)) ASC');
                 break;
             default:
                 // Join deduplicated name sources by NIP to avoid duplicate rows when

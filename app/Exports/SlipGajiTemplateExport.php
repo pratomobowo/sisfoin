@@ -50,6 +50,7 @@ class SlipGajiTemplateExport implements FromArray, WithColumnFormatting, WithCol
                 200000, // potongan_bpjs_kesehatan
                 150000, // potongan_bpjs_ketenagakerjaan
                 100000, // potongan_bkd
+                100000, // potongan_lain_lain
 
                 // PAJAK
                 100000, // pajak
@@ -95,6 +96,7 @@ class SlipGajiTemplateExport implements FromArray, WithColumnFormatting, WithCol
             'potongan_bpjs_kesehatan',
             'potongan_bpjs_ketenagakerjaan',
             'potongan_bkd',
+            'potongan_lain_lain',
 
             // PAJAK
             'pajak',
@@ -110,7 +112,7 @@ class SlipGajiTemplateExport implements FromArray, WithColumnFormatting, WithCol
     public function styles(Worksheet $sheet)
     {
         // Style the first row (headings)
-        $sheet->getStyle('A1:AE1')->applyFromArray([
+        $sheet->getStyle('A1:AF1')->applyFromArray([
             'font' => [
                 'bold' => true,
                 'color' => ['rgb' => 'FFFFFF'],
@@ -133,7 +135,7 @@ class SlipGajiTemplateExport implements FromArray, WithColumnFormatting, WithCol
         ]);
 
         // Style the data rows
-        $sheet->getStyle('A2:AE2')->applyFromArray([
+        $sheet->getStyle('A2:AF2')->applyFromArray([
             'alignment' => [
                 'horizontal' => Alignment::HORIZONTAL_CENTER,
                 'vertical' => Alignment::VERTICAL_CENTER,
@@ -149,7 +151,7 @@ class SlipGajiTemplateExport implements FromArray, WithColumnFormatting, WithCol
         // Set number format for numeric columns
         $numericColumns = [
             'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T',
-            'U', 'V', 'W', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE',
+            'U', 'V', 'W', 'X', 'Y', 'Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF',
         ];
 
         foreach ($numericColumns as $column) {
@@ -191,15 +193,16 @@ class SlipGajiTemplateExport implements FromArray, WithColumnFormatting, WithCol
             'X' => 25, // potongan_bpjs_kesehatan
             'Y' => 30, // potongan_bpjs_ketenagakerjaan
             'Z' => 15, // potongan_bkd
+            'AA' => 20, // potongan_lain_lain
 
             // PAJAK
-            'AA' => 10, // pajak
-            'AB' => 20, // pph21_terhutang
-            'AC' => 25, // pph21_sudah_dipotong
-            'AD' => 25, // pph21_kurang_dipotong
+            'AB' => 10, // pajak
+            'AC' => 20, // pph21_terhutang
+            'AD' => 25, // pph21_sudah_dipotong
+            'AE' => 25, // pph21_kurang_dipotong
 
             // TOTAL
-            'AE' => 20,  // penerimaan_bersih
+            'AF' => 20,  // penerimaan_bersih
         ];
     }
 

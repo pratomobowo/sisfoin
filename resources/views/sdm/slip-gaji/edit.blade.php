@@ -421,6 +421,19 @@
                             <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                         @enderror
                     </div>
+                    <div>
+                        <label for="potongan_lain_lain" class="block text-sm font-medium text-gray-700 mb-1">POTONGAN LAIN-LAIN</label>
+                        <input type="number" 
+                               id="potongan_lain_lain" 
+                               name="potongan_lain_lain" 
+                               value="{{ old('potongan_lain_lain', $detail->potongan_lain_lain) }}"
+                               step="0.01"
+                               min="0"
+                               class="block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm @error('potongan_lain_lain') border-red-300 @enderror">
+                        @error('potongan_lain_lain')
+                            <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                        @enderror
+                    </div>
                 </div>
             </div>
 

@@ -64,6 +64,7 @@ class SlipGajiArrayImport implements ToArray, WithHeadingRow
                     'potongan_bpjs_kesehatan' => $this->parseNumeric($this->getValueFromRow($row, 'potongan_bpjs_kesehatan') ?? 0),
                     'potongan_bpjs_ketenagakerjaan' => $this->parseNumeric($this->getValueFromRow($row, 'potongan_bpjs_ketenagakerjaan') ?? 0),
                     'potongan_bkd' => $this->parseNumeric($this->getValueFromRow($row, 'potongan_bkd') ?? 0),
+                    'potongan_lain_lain' => $this->parseNumeric($this->getValueFromRow($row, 'potongan_lain_lain') ?? 0),
 
                     // PAJAK
                     'pajak' => $this->parseNumeric($this->getValueFromRow($row, 'pajak') ?? 0),
