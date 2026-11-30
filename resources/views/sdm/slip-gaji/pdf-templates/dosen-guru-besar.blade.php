@@ -316,7 +316,8 @@
             <table class="signature-table">
                 <tbody>
                     <tr>
-                        <td class="signature-box" style="width: 100%;">
+                        <td class="signature-box"></td>
+                        <td class="signature-box">
                             <div>Mengetahui,</div>
                             <div><strong>Direktur Sumber Daya Manusia</strong></div>
                             @if(!empty($ttd_kusmadi_data_uri))
