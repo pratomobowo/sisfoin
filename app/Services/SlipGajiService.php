@@ -777,14 +777,12 @@ class SlipGajiService
 
         // Prepare image data for PDF
         $kopSuratPath = public_path('images/kopsurat.jpg');
-        $ttdAuditaPath = public_path('images/ttd-audita.png');
-        $ttdYantiPath = public_path('images/ttd-yanti.png');
+        $ttdKusmadiPath = public_path('images/ttd-kusmadi.png');
         $ttdHrdPath = public_path('images/ttd-hrd.png');
         $ttdKaryawanPath = public_path('images/ttd-karyawan.png');
 
         $kopSuratDataUri = file_exists($kopSuratPath) ? 'data:image/jpeg;base64,'.base64_encode(file_get_contents($kopSuratPath)) : null;
-        $ttdAuditaDataUri = file_exists($ttdAuditaPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdAuditaPath)) : null;
-        $ttdYantiDataUri = file_exists($ttdYantiPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdYantiPath)) : null;
+        $ttdKusmadiDataUri = file_exists($ttdKusmadiPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdKusmadiPath)) : null;
         $ttdHrdDataUri = file_exists($ttdHrdPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdHrdPath)) : null;
         $ttdKaryawanDataUri = file_exists($ttdKaryawanPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdKaryawanPath)) : null;
 
@@ -794,8 +792,7 @@ class SlipGajiService
             'periode_formatted' => $this->formatPeriode($detail->header->periode),
             'generated_at' => now()->format('d/m/Y H:i:s'),
             'kop_surat_data_uri' => $kopSuratDataUri,
-            'ttd_audita_data_uri' => $ttdAuditaDataUri,
-            'ttd_yanti_data_uri' => $ttdYantiDataUri,
+            'ttd_kusmadi_data_uri' => $ttdKusmadiDataUri,
             'ttd_hrd_data_uri' => $ttdHrdDataUri,
             'ttd_karyawan_data_uri' => $ttdKaryawanDataUri,
         ];

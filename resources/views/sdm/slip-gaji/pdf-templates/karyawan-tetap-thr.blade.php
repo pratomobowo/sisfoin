@@ -269,21 +269,13 @@
             <table class="signature-table">
                 <tbody>
                     <tr>
-                        <td class="signature-box">
+                        <td class="signature-box" style="width: 100%;">
                             <div>Mengetahui,</div>
-                            <div><strong>Kepala Biro SDM</strong></div>
-                            @if($ttd_audita_data_uri)
-                                <img src="{{ $ttd_audita_data_uri }}" class="signature-image" alt="Tanda Tangan Audita">
+                            <div><strong>Direktur Sumber Daya Manusia</strong></div>
+                            @if(!empty($ttd_kusmadi_data_uri))
+                                <img src="{{ $ttd_kusmadi_data_uri }}" class="signature-image" alt="Tanda Tangan Kusmadi">
                             @endif
-                            <div class="signature-name">(Audita Setiawan, SE., MM.)</div>
-                        </td>
-                        <td class="signature-box">
-                            <div>Disetujui,</div>
-                            <div><strong>Kepala Bagian Keuangan</strong></div>
-                            @if($ttd_yanti_data_uri)
-                                <img src="{{ $ttd_yanti_data_uri }}" class="signature-image" alt="Tanda Tangan Yanti">
-                            @endif
-                            <div class="signature-name">(Yanti Hasiana)</div>
+                            <div class="signature-name">(Kusmadi, S.T., M.T.)</div>
                         </td>
                     </tr>
                 </tbody>

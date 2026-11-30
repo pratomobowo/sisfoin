@@ -280,7 +280,6 @@
                                 <tr><td>Total Honor<br><span class="small-text">(Penerimaan secara tunai)</span></td><td class="currency">Rp</td><td class="amount">{{ number_format(($detail->honor_tetap ?? 0) + ($detail->honor_tunai ?? 0), 0, ',', '.') }}</td><td class="icon-column"></td></tr>
                             </tbody>
                         </table>
-                        <span class="small-text">Cut Off setiap tanggal 22 di bulan berjalan, Rincian Total Honor bisa menghubungi ibu Yanti Hasiana (Kepala Bagian Keuangan)</span>
 
                         <!-- Summary Section -->
                         <div class="summary-section">
@@ -317,21 +316,13 @@
             <table class="signature-table">
                 <tbody>
                     <tr>
-                        <td class="signature-box">
+                        <td class="signature-box" style="width: 100%;">
                             <div>Mengetahui,</div>
-                            <div><strong>Kepala Biro SDM</strong></div>
-                            @if($ttd_audita_data_uri)
-                                <img src="{{ $ttd_audita_data_uri }}" class="signature-image" alt="Tanda Tangan Audita">
+                            <div><strong>Direktur Sumber Daya Manusia</strong></div>
+                            @if(!empty($ttd_kusmadi_data_uri))
+                                <img src="{{ $ttd_kusmadi_data_uri }}" class="signature-image" alt="Tanda Tangan Kusmadi">
                             @endif
-                            <div class="signature-name">(Audita Setiawan, SE., MM.)</div>
-                        </td>
-                        <td class="signature-box">
-                            <div>Disetujui,</div>
-                            <div><strong>Kepala Bagian Keuangan</strong></div>
-                            @if($ttd_yanti_data_uri)
-                                <img src="{{ $ttd_yanti_data_uri }}" class="signature-image" alt="Tanda Tangan Yanti">
-                            @endif
-                            <div class="signature-name">(Yanti Hasiana)</div>
+                            <div class="signature-name">(Kusmadi, S.T., M.T.)</div>
                         </td>
                     </tr>
                 </tbody>
