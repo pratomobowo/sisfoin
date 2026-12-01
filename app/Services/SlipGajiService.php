@@ -778,11 +778,13 @@ class SlipGajiService
         // Prepare image data for PDF
         $kopSuratPath = public_path('images/kopsurat.jpg');
         $ttdKusmadiPath = public_path('images/ttd-kusmadi.png');
+        $ttdLindaPath = public_path('images/ttd-linda.png');
         $ttdHrdPath = public_path('images/ttd-hrd.png');
         $ttdKaryawanPath = public_path('images/ttd-karyawan.png');
 
         $kopSuratDataUri = file_exists($kopSuratPath) ? 'data:image/jpeg;base64,'.base64_encode(file_get_contents($kopSuratPath)) : null;
         $ttdKusmadiDataUri = file_exists($ttdKusmadiPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdKusmadiPath)) : null;
+        $ttdLindaDataUri = file_exists($ttdLindaPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdLindaPath)) : null;
         $ttdHrdDataUri = file_exists($ttdHrdPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdHrdPath)) : null;
         $ttdKaryawanDataUri = file_exists($ttdKaryawanPath) ? 'data:image/png;base64,'.base64_encode(file_get_contents($ttdKaryawanPath)) : null;
 
@@ -793,6 +795,7 @@ class SlipGajiService
             'generated_at' => now()->format('d/m/Y H:i:s'),
             'kop_surat_data_uri' => $kopSuratDataUri,
             'ttd_kusmadi_data_uri' => $ttdKusmadiDataUri,
+            'ttd_linda_data_uri' => $ttdLindaDataUri,
             'ttd_hrd_data_uri' => $ttdHrdDataUri,
             'ttd_karyawan_data_uri' => $ttdKaryawanDataUri,
         ];

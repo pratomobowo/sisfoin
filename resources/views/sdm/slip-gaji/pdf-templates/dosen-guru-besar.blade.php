@@ -316,7 +316,14 @@
             <table class="signature-table">
                 <tbody>
                     <tr>
-                        <td class="signature-box"></td>
+                        <td class="signature-box">
+                            <div>Dibuat oleh,</div>
+                            <div><strong>Kepala Divisi Pengembangan SDM dan Manajemen Karir</strong></div>
+                            @if(!empty($ttd_linda_data_uri))
+                                <img src="{{ $ttd_linda_data_uri }}" class="signature-image" alt="Tanda Tangan Linda">
+                            @endif
+                            <div class="signature-name">(Linda Setianingsih, S.T.)</div>
+                        </td>
                         <td class="signature-box">
                             <div>Mengetahui,</div>
                             <div><strong>Direktur Sumber Daya Manusia</strong></div>
